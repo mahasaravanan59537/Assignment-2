@@ -1,0 +1,30 @@
+# Real-Time Simulation in Base R (No External Packages, No Errors)
+
+cat("Starting real-time data simulation...\n\n")
+
+# Store data as it comes in
+time_log <- c()
+value_log <- c()
+
+for (i in 1:10) {
+  # Simulate a new data point arriving "in real time"
+  current_time <- Sys.time()
+  current_value <- round(rnorm(1, mean = 50, sd = 5), 2)
+  
+  time_log <- c(time_log, format(current_time, "%H:%M:%S"))
+  value_log <- c(value_log, current_value)
+  
+  cat(sprintf("Update %d | Time: %s | Value: %.2f\n", 
+              i, format(current_time, "%H:%M:%S"), current_value))
+  
+  Sys.sleep(1)  # wait 1 second before next update
+}
+
+cat("\nSimulation complete. Final data:\n")
+result <- data.frame(Time = time_log, Value = value_log)
+print(result)
+
+# Simple plot of the collected data
+plot(1:10, value_log, type = "o", col = "blue", pch = 16,
+     xlab = "Update Number", ylab = "Value",
+     main = "Real-Time Simulated Data")
